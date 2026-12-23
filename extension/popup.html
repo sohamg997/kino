@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KINO Companion</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        width: 300px;
+        margin: 0;
+        padding: 16px;
+        background: #0a0a0a;
+        color: #f2ece4;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .kicker {
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #8a8680;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dot { width: 6px; height: 6px; border-radius: 999px; background: #c1002a; }
+      h1 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: 22px;
+        margin: 6px 0 10px;
+        line-height: 1.1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card {
+        background: rgba(20, 20, 20, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .meta {
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 11px;
+        color: #f2ece4;
+        display: flex;
+        justify-content: space-between;
+      }
+      .debug-grid {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 10px;
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 10px;
+        margin-top: 6px;
+      }
+      .debug-key { color: #8a8680; }
+      .debug-val { color: #f2ece4; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .ok { color: #f2ece4; }
+      .warn { color: #c1002a; }
+      .muted { color: #8a8680; font-size: 10.5px; line-height: 1.45; margin: 6px 0 0; }
+      .row { display: flex; gap: 8px; margin-top: 8px; }
+      button, a.btn {
+        flex: 1;
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: #f2ece4;
+        text-align: center;
+        text-decoration: none;
+      }
+      button.primary { background: #f2ece4; color: #0a0a0a; border-color: #f2ece4; }
+      input {
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #141414;
+        color: #f2ece4;
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kicker"><span class="dot"></span>KINO v2.1 Companion</div>
+    <h1 id="title">Scanning tab…</h1>
+
+    <div class="card">
+      <div class="meta">
+        <span id="video-state">Idle</span>
+        <span id="timecode">00:00:00</span>
+      </div>
+      <div class="row">
+        <button id="pause-btn" type="button">Pause</button>
+        <button id="resume-btn" type="button" class="primary">Resume</button>
+      </div>
+    </div>
+
+    <!-- Tiny Debug / Status Badge -->
+    <div class="card">
+      <div class="kicker">Injection Status</div>
+      <div class="debug-grid" id="debug-badge">
+        <span class="debug-key">hostFound</span>
+        <span class="debug-val" id="dbg-host">false</span>
+        <span class="debug-key">videoFound</span>
+        <span class="debug-val" id="dbg-video">false</span>
+        <span class="debug-key">fullscreenParent</span>
+        <span class="debug-val" id="dbg-fs">missing</span>
+        <span class="debug-key">detectedTitle</span>
+        <span class="debug-val" id="dbg-title">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="kicker" for="app-url">KINO App URL</label>
+      <input id="app-url" type="url" value="http://localhost:3000" />
+      <div class="row">
+        <a id="open-kino" class="btn" href="http://localhost:3000" target="_blank" rel="noreferrer">Open Companion</a>
+      </div>
+    </div>
+
+    <p class="muted">
+      <strong>Mobile DRM note:</strong> iOS/Android native apps (Netflix, Crunchyroll) block external overlays. Use <strong>PiP / Split-View + Manual Sync / Audio Tap</strong>.
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
